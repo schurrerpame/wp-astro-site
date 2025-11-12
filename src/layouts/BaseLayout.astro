@@ -1,0 +1,37 @@
+---
+// src/layouts/BaseLayout.astro
+import '../styles/global.css';
+const { title = "Mi sitio con WordPress + Astro" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="stylesheet" href="/src/styles/global.css" />
+    <title>{title}</title>
+    <!-- Puedes añadir CSS aquí más adelante -->
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Pame Schurrer</a></h1>
+      <nav>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/posts">Blog</a></li>
+          <!-- Ejemplo fijo; luego lo dinamizamos -->
+          <li><a href="/contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot /> <!-- Aquí irá el contenido de cada página -->
+    </main>
+
+    <footer>
+      <p>&copy; {new Date().getFullYear()} Pame Schurrer.</p>
+    </footer>
+  </body>
+</html>

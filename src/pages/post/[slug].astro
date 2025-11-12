@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts, getPostBySlug } from '../../lib/wp-graphql.js';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post: { slug: any; }) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = await getPostBySlug(slug);
+if (!post) return Astro.redirect('/404');
+ 
+---
+
+<BaseLayout title={post.title}>
+  <article>
+    
+    <h1>{post.title}</h1>
+    <time datetime={post.date}>{post.date}</time>
+    <div set:html={post.content} />
+  </article>
+</BaseLayout>

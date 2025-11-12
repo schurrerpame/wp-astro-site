@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllPosts } from '../lib/wp-graphql.js';
+
+const posts = await getAllPosts().then(posts => posts.slice(0, 3));
+---
+<BaseLayout title="Inicio">
+  <h1>Bienvenido</h1>
+  <h2>Últimos posts</h2>
+  <ul>
+    {posts.map((post: { slug: any; title: unknown; }) => (
+      <li><a href={`/post/${post.slug}`}>{post.title}</a></li>
+    ))}
+  </ul>
+</BaseLayout>
