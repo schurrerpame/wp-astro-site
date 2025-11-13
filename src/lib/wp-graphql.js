@@ -1,6 +1,6 @@
 // src/lib/wp-graphql.js
 
-const API_URL = 'https://schurrerpame.com/astro-headless/graphql'; // 👈 ¡Cambia esto!
+const API_URL = 'https://dev2.schurrerpame.com/graphql'; 
 
 async function fetchAPI(query, { variables } = {}) {
   const headers = { 'Content-Type': 'application/json' };
